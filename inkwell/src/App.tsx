@@ -2,7 +2,7 @@ import "./App.css";
 import { Sidebar } from "./components/Sidebar.tsx";
 import { Editor } from "./components/Editor.tsx";
 import { useAppDispatch, useAppSelector } from "./store/hooks.ts";
-import { setActiveId, updateContent } from "./store/fileSlices.ts";
+import { updateContent } from "./store/fileSlices.ts";
 
 
 export default function App() {
@@ -18,7 +18,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Sidebar files={files} activeId={activeId} onSelect={(id) => dispatch(setActiveId(id))} />
+      <Sidebar />
       <main className="main">
         <div className="tabs">{activeFile.name}</div>
         <Editor file={activeFile} onChange={updateContentFunc} />

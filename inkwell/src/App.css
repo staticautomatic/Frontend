@@ -27,6 +27,10 @@ html, body, #root {
   border-radius: 4px;
 }
 
+.sidebar li:hover {
+  background: #2f2f48;
+}
+
 .sidebar li.active {
   background: #3b3b5c;
 }
@@ -45,6 +49,11 @@ html, body, #root {
 
 .tab {
   padding: 8px 14px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  background: #3b3b5c;
 }
 
 .tab.active {

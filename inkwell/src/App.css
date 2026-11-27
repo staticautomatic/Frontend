@@ -38,9 +38,18 @@ html, body, #root {
 }
 
 .tabs {
-  padding: 8px 12px;
+  display: flex;
   background: #2a2a3c;
   color: #fff;
+}
+
+.tab {
+  padding: 8px 14px;
+}
+
+.tab.active {
+  background: #ffffff;
+  color: #000;
 }
 
 .editor {

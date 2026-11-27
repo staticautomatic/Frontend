@@ -1,7 +1,7 @@
 import { setActiveId } from "../store/filesSlices";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { openTab } from "../store/tabsSlice";
 
-// сам Sidebar ничего не хранит: состояние живёт в родителе, а это «глупый» (presentational) компонент 
 export function Sidebar() {
   const files = useAppSelector((state) => state.files.items);
   const activeId = useAppSelector((state) => state.files.activeId);
@@ -15,7 +15,10 @@ export function Sidebar() {
           <li
             key={f.id}
             className={f.id === activeId ? "active" : ""}
-            onClick={() => dispatch(setActiveId(f.id))}
+            onClick={() => {
+              dispatch(setActiveId(f.id));
+              dispatch(openTab(f.id));
+            }}
           >
             {f.name}
           </li>

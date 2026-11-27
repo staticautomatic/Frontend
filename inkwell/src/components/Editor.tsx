@@ -1,4 +1,4 @@
-import { updateContent } from "../store/fileSlices";
+import { updateContent } from "../store/filesSlices";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 
 export function Editor() {

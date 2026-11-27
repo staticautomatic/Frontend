@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
-import filesReducer from "./fileSlices";
+import filesReducer from "./filesSlices.ts";
+import tabsReducer from "./tabsSlice.ts"
 
 export const store = configureStore({
     reducer: {
         files: filesReducer,
+        tabs: tabsReducer,
     }
 })
 

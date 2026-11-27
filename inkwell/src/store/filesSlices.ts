@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { FileItem } from "../types";
 
-export type FileState ={
+export type FileState = {
     items: FileItem[],
     activeId: string,
 }

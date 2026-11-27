@@ -1,4 +1,4 @@
-import { setActiveId } from "../store/fileSlices";
+import { setActiveId } from "../store/filesSlices";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 
 // сам Sidebar ничего не хранит: состояние живёт в родителе, а это «глупый» (presentational) компонент 

@@ -1,16 +1,16 @@
-import type { FileItem } from "../types";
+import { updateContent } from "../store/fileSlices";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
 
-type Props = {
-  file: FileItem;
-  onChange: (text: string) => void;
-};
+export function Editor() {
+  const file = useAppSelector((state) => state.files.items.find((f) => f.id === state.files.activeId));
+  const dispatch = useAppDispatch();
+  if(!file) return null;
 
-export function Editor({ file, onChange }: Props) {
   return (
     <textarea
       className="editor"
       value={file.content}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(e) => dispatch(updateContent({id: file.id, content: e.target.value}))}
     />
   );
 }

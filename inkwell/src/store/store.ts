@@ -1,13 +1,19 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import filesReducer from "./filesSlices.ts";
 import tabsReducer from "./tabsSlice.ts"
+import { loadState, saveState } from "./persist.ts";
 
-export const store = configureStore({
-    reducer: {
-        files: filesReducer,
-        tabs: tabsReducer,
-    }
+const rootReducer = combineReducers ({
+    files: filesReducer,
+    tabs: tabsReducer,
 })
 
-export type RootState = ReturnType<typeof store.getState>;
+export const store = configureStore({
+    reducer: rootReducer,
+    preloadedState: loadState(),
+})
+
+store.subscribe(() => saveState(store.getState()));
+
+export type RootState = ReturnType<typeof rootReducer>;
 export type AppDispatch = typeof store.dispatch;

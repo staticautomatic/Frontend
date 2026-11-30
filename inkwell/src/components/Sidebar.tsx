@@ -1,4 +1,5 @@
-import { addFile, deleteFile, setActiveId } from "../store/filesSlices";
+import { useState } from "react";
+import { addFile, deleteFile, renameFile, setActiveId } from "../store/filesSlices";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { openTab } from "../store/tabsSlice";
 import type { FileItem } from "../types";
@@ -7,6 +8,9 @@ export function Sidebar() {
   const files = useAppSelector((state) => state.files.items);
   const activeId = useAppSelector((state) => state.files.activeId);
   const dispatch = useAppDispatch();
+
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [draft, setDraft] = useState("");
 
   const handleAdd = function() {
     const name = prompt("File name: ");
@@ -44,6 +48,14 @@ export function Sidebar() {
     dispatch(deleteFile(id));
   }
 
+  const handleRename = function(id:string) {
+    const newName = draft.trim();
+    if(newName) {
+      dispatch(renameFile({id:id, name:newName}));
+    }
+    setEditingId(null);
+  }
+
   return (
     <aside className="sidebar">
       <h2>Files</h2>
@@ -57,8 +69,18 @@ export function Sidebar() {
               dispatch(setActiveId(f.id));
               dispatch(openTab(f.id));
             }}
+            onDoubleClick={() => {
+              setEditingId(f.id);
+              setDraft(f.name);
+            }}
           >
-            {f.name}
+            {f.id === editingId ? <input value={draft} 
+                                         onChange={(e) => setDraft(e.target.value)} 
+                                         autoFocus onBlur={() => setEditingId(null)} 
+                                         onKeyDown={(e) => {
+                                          if(e.key === "Enter") handleRename(f.id);
+                                          else if(e.key === "Escape") setEditingId(null);
+                                         }}/> : f.name}
             <button onClick={(e) => {
               e.stopPropagation();
               handleDelete(f.id);

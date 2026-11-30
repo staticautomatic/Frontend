@@ -35,9 +35,14 @@ const filesSlice = createSlice({
         },
         deleteFile(state, action:PayloadAction<string>) {
             state.items = state.items.filter((f) => f.id !== action.payload)
+        },
+        renameFile(state, action: PayloadAction<{id:string, name:string}>) {
+            const file = state.items.find((f) => f.id === action.payload.id);
+            if(!file) return;
+            file.name = action.payload.name;
         }
     }
 })
 
 export default filesSlice.reducer;
-export const {setActiveId, updateContent, addFile, deleteFile} = filesSlice.actions;
+export const {setActiveId, updateContent, addFile, deleteFile, renameFile} = filesSlice.actions;

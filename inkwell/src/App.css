@@ -52,6 +52,19 @@ html, body, #root {
   cursor: pointer;
 }
 
+.tab {
+  display: flex;
+  align-items: center;
+}
+
+.tab button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
 .tab:hover {
   background: #3b3b5c;
 }

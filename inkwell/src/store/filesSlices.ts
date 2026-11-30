@@ -32,9 +32,12 @@ const filesSlice = createSlice({
         },
         addFile(state, action: PayloadAction<FileItem>) {
             state.items.push(action.payload);
+        },
+        deleteFile(state, action:PayloadAction<string>) {
+            state.items = state.items.filter((f) => f.id !== action.payload)
         }
     }
 })
 
 export default filesSlice.reducer;
-export const {setActiveId, updateContent, addFile} = filesSlice.actions;
+export const {setActiveId, updateContent, addFile, deleteFile} = filesSlice.actions;

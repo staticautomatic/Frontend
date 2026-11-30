@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { deleteFile } from "./filesSlices";
 
 export type TabsState = {
     openIds: string[];
@@ -19,7 +20,12 @@ const tabsSlice = createSlice({
         },
         closeTab(state, action:PayloadAction<string>) {
             state.openIds = state.openIds.filter((id) => id !== action.payload);
-        }
+        },
+    },
+    extraReducers: (builder) => {
+        builder.addCase(deleteFile, (state, action) => {
+            state.openIds = state.openIds.filter((id) => id !== action.payload);
+        })
     }
 })
 

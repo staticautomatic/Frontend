@@ -1,4 +1,4 @@
-import { addFile, setActiveId } from "../store/filesSlices";
+import { addFile, deleteFile, setActiveId } from "../store/filesSlices";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { openTab } from "../store/tabsSlice";
 import type { FileItem } from "../types";
@@ -24,6 +24,26 @@ export function Sidebar() {
     dispatch(openTab(newFile.id));
   }
 
+  const handleDelete = function(id:string) {
+    if (!confirm("Delete this?")) return;
+
+    if(id === activeId) {
+      const index = files.findIndex((f) => f.id === id);
+      const right = files[index + 1];
+      const left = files[index - 1];
+      const neighbor = right ?? left;
+
+      if(neighbor) {
+        dispatch(setActiveId(neighbor.id));
+        dispatch(openTab(neighbor.id));
+      } else {
+        dispatch(setActiveId(""));
+      }
+    }
+
+    dispatch(deleteFile(id));
+  }
+
   return (
     <aside className="sidebar">
       <h2>Files</h2>
@@ -39,6 +59,10 @@ export function Sidebar() {
             }}
           >
             {f.name}
+            <button onClick={(e) => {
+              e.stopPropagation();
+              handleDelete(f.id);
+            }}>🗑</button>
           </li>
         ))}
       </ul>

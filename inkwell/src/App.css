@@ -34,6 +34,22 @@ html, body, #root {
   border-radius: 4px;
 }
 
+.sidebar li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar li button {
+  width: auto;
+  margin: 0;
+  padding: 0 6px;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
 .sidebar li:hover {
   background: #2f2f48;
 }

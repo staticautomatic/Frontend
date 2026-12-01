@@ -13,7 +13,11 @@ export const store = configureStore({
     preloadedState: loadState(),
 })
 
-store.subscribe(() => saveState(store.getState()));
+let timer: ReturnType<typeof setTimeout> | undefined;
+store.subscribe(() => {
+    clearTimeout(timer);
+    timer = setTimeout(() => saveState(store.getState()), 500);
+});
 
 export type RootState = ReturnType<typeof rootReducer>;
 export type AppDispatch = typeof store.dispatch;

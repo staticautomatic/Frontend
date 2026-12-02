@@ -27,6 +27,7 @@ export function Editor() {
         extensions={getLanguage(file.name)}
         height="100%"
         theme={"dark"}
+        key={file.id}
       />
     </div>
   );

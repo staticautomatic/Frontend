@@ -3,6 +3,7 @@ import { markdown } from "@codemirror/lang-markdown";
 import { updateContent } from "../store/filesSlices";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { javascript } from "@codemirror/lang-javascript";
+import { Preview } from "./Preview";
 
 const getLanguage = function(name:string) {
   if(name.endsWith(".md")) {
@@ -19,6 +20,8 @@ export function Editor() {
   const dispatch = useAppDispatch();
   if(!file) return null;
 
+  const isMarkdown = file.name.endsWith(".md");
+
   return (
     <div className="editor-wrap">
       <CodeMirror
@@ -29,6 +32,7 @@ export function Editor() {
         theme={"dark"}
         key={file.id}
       />
+      {isMarkdown && <Preview content={file.content} />}
     </div>
   );
 }

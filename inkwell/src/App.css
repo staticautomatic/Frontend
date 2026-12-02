@@ -118,3 +118,22 @@ html, body, #root {
   height: 100%;
   font-size: 14px;
 }
+
+.preview {
+  overflow: auto;
+  padding: 16px 24px;
+  background: #1e1e2e;
+  color: #ddd;
+  border-left: 1px solid #3b3b5c;
+}
+
+.preview pre, .preview code {
+  background: #2a2a3c;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.preview pre {
+  padding: 12px;
+  overflow: auto;
+}
